@@ -261,3 +261,5 @@ body,.fh-app{font-optical-sizing:auto}
 .fh-tabs button>span{opacity:1}
 .fh-more{margin:24px 0;text-align:center}.fh-more p{font-size:13px;color:var(--fh-muted);margin:0 0 12px}
 .fh-callout .fh-text{padding:11px 6px;margin-top:-11px;margin-bottom:-11px;min-height:0}
+.fh-footer .fh-footer-links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}.fh-footer p.fh-credit{display:block;margin:0}.fh-footer .fh-credit a{display:inline-flex;min-height:0;padding:6px 0}
+.fh-footer{padding-top:22px}.fh-footer .fh-footer-links{margin-top:0;gap:0 18px}.fh-footer .fh-footer-links a{min-height:36px}

@@ -6,6 +6,7 @@
 - [Flat Hunt app](https://flat-hunt.pages.dev/): the notebook itself.
 - [Flat visit checklist for India](https://flat-hunt.pages.dev/flat-visit-checklist/): the 20 checks and the token-money questions, as plain text.
 - [Token money for rent in Bangalore](https://flat-hunt.pages.dev/blog/token-money-rent-bangalore/): when to pay, what to ask and what to write down, with sources.
+- [Why I built Flat Hunt](https://flat-hunt.pages.dev/why-i-built-this/): the short story behind the notebook.
 - [Source code](https://github.com/shivangipriya/flat-hunt): TypeScript and React, open source.
 
 ## Facts

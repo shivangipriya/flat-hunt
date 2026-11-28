@@ -263,3 +263,4 @@ body,.fh-app{font-optical-sizing:auto}
 .fh-callout .fh-text{padding:11px 6px;margin-top:-11px;margin-bottom:-11px;min-height:0}
 .fh-footer .fh-footer-links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}.fh-footer p.fh-credit{display:block;margin:0}.fh-footer .fh-credit a{display:inline-flex;min-height:0;padding:6px 0}
 .fh-footer{padding-top:22px}.fh-footer .fh-footer-links{margin-top:0;gap:0 18px}.fh-footer .fh-footer-links a{min-height:36px}
+.fh-save .fh-actions:empty{display:none}.fh-save .fh-backup{margin-top:0}

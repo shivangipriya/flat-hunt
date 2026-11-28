@@ -1,16 +1,17 @@
-import React,{useEffect,useState,lazy,Suspense} from 'react';
+import React,{useEffect} from 'react';
 import {createRoot,hydrateRoot} from 'react-dom/client';
 import {App} from './App';
-const Story=lazy(()=>import('./Story').then(m=>({default:m.Story})));
+import {Story} from './Story';
 import './style.css';
+const STORY_PATH='/why-i-built-this/';
+const onStory=()=>location.pathname.replace(/\/+$/,'')===STORY_PATH.replace(/\/+$/,'');
+// Old links used /#story. Send them to the real page.
+if(location.hash==='#story'&&!onStory())location.replace(STORY_PATH);
 function Root(){
- const [story,setStory]=useState(location.hash==='#story');
- useEffect(()=>{const f=()=>{setStory(location.hash==='#story');window.scrollTo(0,0);};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f);},[]);
- useEffect(()=>{document.title=story?'Everyone Remembers the Balcony. Nobody Remembers the Deposit.':'Flat Hunt: free flat visit checklist and comparison notebook for India';},[story]);
- return story?<Suspense fallback={<div className="fh-app" style={{padding:24}}>Loading the story...</div>}><Story/></Suspense>:<App/>;
+ useEffect(()=>{const f=()=>{if(location.hash==='#story')location.assign(STORY_PATH);};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f);},[]);
+ return onStory()?<Story/>:<App/>;
 }
-if(typeof window!=='undefined'&&location.hash!=='#story'){const warm=()=>{import('./Story');};'requestIdleCallback' in window?(window as any).requestIdleCallback(warm,{timeout:2500}):setTimeout(warm,1500);}
 const tree=<React.StrictMode><Root/></React.StrictMode>;
 const rootEl=document.getElementById('root')!;
-if(rootEl.hasChildNodes()&&location.hash!=='#story')hydrateRoot(rootEl,tree);
-else{rootEl.textContent='';createRoot(rootEl).render(tree);}
+if(rootEl.hasChildNodes())hydrateRoot(rootEl,tree);
+else{createRoot(rootEl).render(tree);}

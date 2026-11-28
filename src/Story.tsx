@@ -36,6 +36,6 @@ export function Story(){
    <p>Balcony: lovely. Deposit: Not added. Yet.</p>
    <p className="fh-story-sign">Shivangi :)</p>
   </main>
-  <footer className="fh-footer fh-story-footer"><div><strong>flat hunt.</strong></div><p>Made with care by <a href="https://www.linkedin.com/in/shivangii-priyaa" target="_blank" rel="noreferrer">Shivangi Priya</a> · <a href="https://github.com/shivangipriya/flat-hunt" target="_blank" rel="noreferrer">Source on GitHub</a></p></footer>
+  <footer className="fh-footer fh-story-footer"><div><strong>flat hunt.</strong></div><p>Made with care by <a href="https://www.linkedin.com/in/shivangii-priyaa" target="_blank" rel="noreferrer">Shivangi Priya <span aria-hidden="true">↗</span></a> · <a href="https://github.com/shivangipriya/flat-hunt" target="_blank" rel="noreferrer">Source on GitHub</a></p></footer>
  </div>;
 }

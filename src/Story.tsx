@@ -12,7 +12,7 @@ function Clip({k}:{k:ClipKey}){
 }
 export function Story(){
  return <div className="fh-app fh-story-page">
-  <header className="fh-header"><a className="fh-wordmark" href="#"><span>⌂</span>flat hunt<span className="fh-dot">.</span></a><a className="fh-text" href="#">← Back to the notebook</a></header>
+  <header className="fh-header"><a className="fh-wordmark" href="/"><span>⌂</span>flat hunt<span className="fh-dot">.</span></a><a className="fh-text" href="/">← Back to the notebook</a></header>
   <main className="fh-story">
    <p className="fh-eyebrow">THE STORY BEHIND IT</p>
    <h1>Everyone Remembers the Balcony. Nobody Remembers the Deposit.</h1>
@@ -36,6 +36,6 @@ export function Story(){
    <p>Balcony: lovely. Deposit: Not added. Yet.</p>
    <p className="fh-story-sign">Shivangi :)</p>
   </main>
-  <footer className="fh-footer fh-story-footer"><div><strong>flat hunt.</strong></div><p>Made with care by <a href="https://www.linkedin.com/in/shivangii-priyaa" target="_blank" rel="noreferrer">Shivangi Priya <span aria-hidden="true">↗</span></a> · <a href="https://github.com/shivangipriya/flat-hunt" target="_blank" rel="noreferrer">Source on GitHub</a></p></footer>
+  <footer className="fh-footer"><div><strong>flat hunt.</strong></div><nav className="fh-footer-links" aria-label="Footer"><a href="/flat-visit-checklist/">Flat visit checklist</a><a href="/blog/token-money-rent-bangalore/">Token money guide</a><a href="https://github.com/shivangipriya/flat-hunt" target="_blank" rel="noreferrer">Source on GitHub</a></nav><p className="fh-credit">Made with care by <a href="https://www.linkedin.com/in/shivangii-priyaa" target="_blank" rel="noreferrer">Shivangi Priya</a></p></footer>
  </div>;
 }

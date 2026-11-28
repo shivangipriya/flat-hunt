@@ -9,6 +9,7 @@ function Root(){
  useEffect(()=>{document.title=story?'Everyone Remembers the Balcony. Nobody Remembers the Deposit.':'Flat Hunt: free flat visit checklist and comparison notebook for India';},[story]);
  return story?<Suspense fallback={<div className="fh-app" style={{padding:24}}>Loading the story...</div>}><Story/></Suspense>:<App/>;
 }
+if(typeof window!=='undefined'&&location.hash!=='#story'){const warm=()=>{import('./Story');};'requestIdleCallback' in window?(window as any).requestIdleCallback(warm,{timeout:2500}):setTimeout(warm,1500);}
 const tree=<React.StrictMode><Root/></React.StrictMode>;
 const rootEl=document.getElementById('root')!;
 if(rootEl.hasChildNodes()&&location.hash!=='#story')hydrateRoot(rootEl,tree);

@@ -287,3 +287,5 @@ body,.fh-app{font-optical-sizing:auto}
 .fh-story-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 .fh-save a,.fh-save button.fh-link{min-height:44px;display:inline-flex;align-items:center}
 .fh-story-page>.fh-footer{max-width:680px;margin:0 auto;padding:22px 20px 40px}
+.fh-callout.fh-removed{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}.fh-callout.fh-removed button{min-height:44px}
+.fh-callout.fh-removed button{padding-left:0;padding-right:0}

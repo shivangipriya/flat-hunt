@@ -23,7 +23,7 @@ try{
   ok(await p.locator('.fh-story-page .fh-footer a[href="https://github.com/shivangipriya/flat-hunt"]').count()===1,'github link');
   await p.click('text=← Back to the notebook');await p.waitForSelector('.fh-tabs');
   ok(await p.locator('text=Try an example').count()>=0 && await p.locator('.fh-tabs').count()===1,'back to app '+w);
-  ok(await p.locator('.fh-footer a').count()===6,'footer has checklist, two guides, story, GitHub and LinkedIn '+w);
+  ok(await p.locator('.fh-footer a').count()===2,'home footer has only GitHub and LinkedIn '+w);
   await p.click('.fh-hero a[href="/why-i-built-this/"]');await p.waitForSelector('.fh-story');
   ok(await p.locator('.fh-story').count()===1,'hero story link opens story '+w);
   await p.close();

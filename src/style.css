@@ -307,3 +307,6 @@ body,.fh-app{font-optical-sizing:auto}
 .fh-preview-total b{font-size:18px;color:var(--fh-green)}
 @media(max-width:760px){.fh-hero{display:block}.fh-hero-art{display:none}}
 .fh-preview-rent span{white-space:nowrap}
+/* deposit choice and rupee prefix */
+.fh-seg{display:flex;gap:6px;margin:6px 0 8px;flex-wrap:wrap}.fh-seg button{flex:1 1 140px;min-height:44px;border:1.5px solid #b9c9b6;border-radius:10px;background:#fff;color:var(--fh-ink);font-weight:600;font-size:14px}.fh-seg button.on{background:var(--fh-green);border-color:var(--fh-green);color:#fff}
+.fh-money{position:relative}.fh-money>span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--fh-muted);pointer-events:none}.fh-money input{padding-left:32px}

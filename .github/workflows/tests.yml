@@ -14,4 +14,5 @@ jobs:
       - run: npm run build
       - run: npm install --no-save playwright
       - run: node tests/footer-check.mjs
+      - run: node tests/overflow.mjs
       - run: node reference/fh-test.cjs

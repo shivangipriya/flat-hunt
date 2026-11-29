@@ -36,6 +36,6 @@ export function Story(){
    <p>Balcony: lovely. Deposit: Not added. Yet.</p>
    <p className="fh-story-sign">Shivangi :)</p>
   </main>
-  <footer className="fh-footer"><div><strong>flat hunt.</strong></div><nav className="fh-footer-links" aria-label="Footer"><a href="/flat-visit-checklist/">Flat visit checklist</a><a href="/blog/token-money-rent-bangalore/">Token money guide</a><a href="https://github.com/shivangipriya/flat-hunt" target="_blank" rel="noreferrer">Source on GitHub</a></nav><p className="fh-credit">Made with care by <a href="https://www.linkedin.com/in/shivangii-priyaa" target="_blank" rel="noreferrer">Shivangi Priya</a></p></footer>
+  <footer className="fh-footer"><div><strong>flat hunt.</strong></div><nav className="fh-footer-links" aria-label="Footer"><a href="/flat-visit-checklist/">Flat visit checklist</a><a href="/blog/token-money-rent-bangalore/">Token money guide</a><a href="/blog/security-deposit-refund-bangalore/">Deposit refund guide</a><a href="https://github.com/shivangipriya/flat-hunt" target="_blank" rel="noreferrer">Source on GitHub</a></nav><p className="fh-credit">Made with care by <a href="https://www.linkedin.com/in/shivangii-priyaa" target="_blank" rel="noreferrer">Shivangi Priya</a></p></footer>
  </div>;
 }

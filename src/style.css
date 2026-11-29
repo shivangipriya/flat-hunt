@@ -293,3 +293,17 @@ body,.fh-app{font-optical-sizing:auto}
 .fh-compare li{min-width:0}
 .fh-compare button{min-width:0;max-width:100%}
 .fh-compare button b,.fh-compare button span{overflow-wrap:anywhere;min-width:0}
+/* example card in the hero */
+.fh-hero-art{align-items:center;justify-content:flex-end}
+.fh-preview{width:100%;max-width:340px;background:#fffdf7;color:var(--fh-ink);border-radius:14px;padding:22px;box-shadow:0 18px 44px rgba(0,0,0,.22);text-align:left}
+.fh-preview-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8a5a2b;background:#f6ead2;border-radius:999px;padding:5px 10px}
+.fh-preview-name{display:block;margin-top:14px;font-size:17px;font-weight:650}
+.fh-preview-rent{font-size:30px;font-weight:650;margin:4px 0 14px;letter-spacing:-.5px}
+.fh-preview-rent span{font-size:14px;font-weight:500;color:var(--fh-muted)}
+.fh-preview dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0 0 16px}
+.fh-preview dt{font-size:12px;color:var(--fh-muted)}
+.fh-preview dd{margin:2px 0 0;font-size:15px;font-weight:600}
+.fh-preview-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--fh-line);padding-top:12px;font-size:13px;color:var(--fh-muted)}
+.fh-preview-total b{font-size:18px;color:var(--fh-green)}
+@media(max-width:760px){.fh-hero{display:block}.fh-hero-art{display:none}}
+.fh-preview-rent span{white-space:nowrap}

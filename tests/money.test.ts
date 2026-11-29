@@ -16,3 +16,5 @@ test('rupee fields save formatted input and keep zero',()=>{
 test('months and rupees together are still refused by validation',()=>{
  assert.ok(validateDraft(d({deposit:'3',depositRs:'15000'})).errors.depositRs);
 });
+import {sym as _sym} from '../src/model.ts';
+test('sym strips a leading currency symbol only',()=>{assert.equal(_sym('₹40,000'),'40,000');assert.equal(_sym('Rs. 2,000'),'2,000');assert.equal(_sym('rs'),'');assert.equal(_sym('4rs'),'4rs');});

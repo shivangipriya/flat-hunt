@@ -55,13 +55,11 @@ ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)
 await p.screenshot({path:'/tmp/pg-cards.png',fullPage:true});
 // deposit in rupees, gut feel saved, sticky progress, bottom of form
 await p.getByRole('button',{name:'+ Add a place'}).first().click();await p.getByRole('radio',{name:'PG'}).click();
-await p.locator('#place-name').fill('Rupee deposit PG');await p.locator('#field-rent').fill('9000');await p.locator('#field-deposit').fill('1');await p.locator('#field-depositRs').fill('18000');
-await p.getByRole('button',{name:'Add to shortlist'}).click();await p.waitForTimeout(200);
-ok(await p.locator('#err-depositRs').isVisible(),'months and rupees together is refused with a message');
-await p.locator('#field-deposit').fill('');await p.getByRole('button',{name:'Add to shortlist'}).click();await p.waitForTimeout(300);
+await p.locator('#place-name').fill('Rupee deposit PG');await p.locator('#field-rent').fill('9000');await p.locator('#field-deposit').fill('1');await p.getByRole('radio',{name:'Rupee amount'}).click();ok(await p.locator('#field-deposit').count()===0&&await p.locator('#field-depositRs').count()===1,'only the chosen deposit field is shown');await p.locator('#field-depositRs').fill('‑18000'.slice(1));
+await p.getByRole('button',{name:'Add to shortlist'}).click();await p.waitForTimeout(300);
 const rp=p.locator('.fh-place').filter({hasText:'Rupee deposit PG'});
 ok(await has(rp,'₹18,000')&&await has(rp,'₹27,000'),'rupee deposit shows as rupees and feeds cash to move in (9,000 + 18,000)');
-await rp.getByRole('button',{name:/^Edit/}).click();ok(await p.locator('#field-depositRs').inputValue()==='18000'&&await p.locator('#field-deposit').inputValue()==='','edit restores the rupee deposit');
+await rp.getByRole('button',{name:/^Edit/}).click();ok(await p.locator('#field-depositRs').inputValue()==='18000'&&await p.locator('#field-deposit').count()===0&&await p.getByRole('radio',{name:'Rupee amount'}).getAttribute('aria-checked')==='true','edit reopens in rupee mode with the saved amount');
 await p.getByRole('button',{name:'Cancel'}).first().click();
 const first=p.locator('.fh-place').first();ok(await has(first,'Gut feel')&&await has(first,'8'),'gut feel saved as typed (8)');
 await first.getByRole('button',{name:/^Edit/}).click();ok(await p.locator('#field-feel').inputValue()==='8','gut feel survives edit and reload');

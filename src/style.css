@@ -317,7 +317,6 @@ body,.fh-app{font-optical-sizing:auto}
 .fh-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:760px;margin:0 auto;background:#fffdf7;border:1px solid #cdd8c9;border-radius:12px;box-shadow:0 8px 28px #1f33290f,0 2px 8px #1f33291a;padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:13px;line-height:1.6;max-height:70vh;overflow:auto}.fh-consent-text{min-width:0}.fh-consent .fh-text{min-height:32px;padding:2px 4px}.fh-consent-actions{display:flex;gap:8px;flex-shrink:0}.fh-consent-actions button{min-height:44px;min-width:112px}@media(max-width:560px){.fh-consent{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px}.fh-consent-actions button{flex:1}}
 body:has(.fh-consent){padding-bottom:170px}
 
-
 /* laptop fit: keep the headline, copy and actions inside the first screen on short, wide windows */
 @media (min-width:821px){
 .fh-hero{padding-top:clamp(28px,6vh,72px);padding-bottom:clamp(28px,6vh,76px)}
@@ -335,6 +334,7 @@ body:has(.fh-consent){padding-bottom:170px}
 .fh-consent{padding:8px 14px;line-height:1.4;bottom:8px}.fh-consent-actions button{min-height:40px}
 body:has(.fh-consent){padding-bottom:84px}
 }
+
 /* hierarchy pass: one primary action per state, quiet status lines, utility panel below the work */
 .fh-section-head h2{font-size:clamp(22px,2.4vw,30px);margin:0}
 .fh-section-head{margin-bottom:14px}
@@ -436,3 +436,42 @@ body:has(.fh-consent){padding-bottom:120px}
 .fh-place-grid{gap:14px;align-items:start}
 }
 @media (min-width:821px){.fh-app .fh-card-actions{margin-top:6px;padding-top:0}.fh-app .fh-card-actions button{min-height:38px}.fh-app .fh-place-note{margin:6px 0 4px}}
+
+/* motion: first-visit hero only. Populated (compact) hero stays still. Content is fully visible without it. */
+.fh-hl{position:relative;display:inline-block}
+.fh-squiggle{position:absolute;left:0;bottom:-.1em;width:100%;height:.2em;overflow:visible}
+.fh-squiggle path{fill:none;stroke:var(--fh-sun);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.fh-hero-compact .fh-squiggle{display:none}
+.fh-hero:not(.fh-hero-compact) .fh-primary{transition:transform .2s,box-shadow .2s,background .2s}
+.fh-hero:not(.fh-hero-compact) .fh-primary:hover{transform:translateY(-2px);box-shadow:0 5px 0 #b98a2f}
+.fh-hero:not(.fh-hero-compact) .fh-primary:active{transform:translateY(1px);box-shadow:0 1px 0 #b98a2f}
+@media (prefers-reduced-motion:no-preference){
+@keyframes fh-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fh-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.fh-hero:not(.fh-hero-compact) .fh-eyebrow{animation:fh-rise .5s both}
+.fh-hero:not(.fh-hero-compact) h1{animation:fh-rise .6s .06s both}
+.fh-hero:not(.fh-hero-compact) h1 em{animation:fh-rise .6s .22s both}
+.fh-hero:not(.fh-hero-compact) .fh-squiggle{animation:fh-draw .7s .8s both}
+.fh-hero:not(.fh-hero-compact) .fh-intro{animation:fh-rise .6s .34s both}
+.fh-hero:not(.fh-hero-compact) .fh-actions{animation:fh-rise .6s .44s both}
+.fh-hero:not(.fh-hero-compact) .fh-hero-art{animation:fh-rise .7s .5s both}
+}
+@media (prefers-reduced-motion:reduce){.fh-hero .fh-primary{transition:none}.fh-hero .fh-primary:hover{transform:none}}
+@media (max-width:820px){
+.fh-app .fh-place{padding:14px;border-top-width:4px;border-radius:14px}
+.fh-app .fh-place-number{font-size:10px;margin-bottom:2px}
+.fh-app .fh-place h3{font-size:18px;margin:0}
+.fh-app .fh-rent{font-size:26px;margin:4px 0 10px}
+.fh-app .fh-rent>span{font-size:13px}
+.fh-app .fh-place dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fh-app .fh-place dl>div{padding:6px 8px;border-radius:8px}
+.fh-app .fh-place dt{font-size:10.5px}
+.fh-app .fh-place dd{font-size:13px;margin:0}
+.fh-app .fh-upfront{margin:8px 0 0;padding:8px 10px;border-radius:10px}
+.fh-app .fh-upfront span{font-size:10.5px}
+.fh-app .fh-upfront b{font-size:16px}
+.fh-app .fh-upfront small{font-size:11px;line-height:1.35}
+.fh-app .fh-place-note{margin:8px 0 4px;font-size:12.5px;line-height:1.45}
+.fh-app .fh-card-actions{margin-top:4px;padding-top:0}
+.fh-place-grid{gap:12px}
+}
